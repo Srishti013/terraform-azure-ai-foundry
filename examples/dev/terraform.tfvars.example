@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and replace the values below.
+#   cp terraform.tfvars.example terraform.tfvars
+# ---------------------------------------------------------------------------
+
+# REQUIRED: your Azure subscription ID (run `az account show --query id -o tsv`).
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+# Naming + tagging. Keep project_name short; it seeds globally-unique names.
+project_name = "aifoundry"
+environment  = "dev"
+location     = "eastus2"
+cost_center  = "genai-platform"
+
+# Observability.
+log_retention_in_days = 30
+
+# Storage. LRS is cheapest; use ZRS/GRS for higher durability in prod.
+storage_replication_type = "LRS"
+
+# Azure AI Search. "standard" is the recommended default for real workloads;
+# drop to "basic" for cost-sensitive dev/test (see docs/design-decisions.md).
+search_sku             = "standard"
+search_replica_count   = 1
+search_partition_count = 1
+
+# Networking. Set to true for private-endpoint mode and supply a subnet ID.
+enable_private_endpoints   = false
+# private_endpoint_subnet_id = "/subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.Network/virtualNetworks/<vnet>/subnets/<subnet>"
